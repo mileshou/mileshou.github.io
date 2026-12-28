@@ -238,8 +238,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent);
 .awards-list li + li { margin-top: .55rem; }
 .placeholder { padding-block: 4rem; text-align: center; }
 .placeholder p { margin: 1rem 0 0; color: var(--color-text-muted); }
-.footer { max-width: var(--max-width); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: auto; padding: 0 1.5rem 2.25rem; color: var(--color-text-muted); font-size: .93rem; }
-.footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer { max-width: var(--max-width); text-align: center; margin: auto; padding: 0 1.5rem 2.25rem; color: var(--color-text-muted); font-size: .93rem; }
 @media (max-width: 900px) {
     .profile-layout { gap: 1.5rem; }
     .profile-photo { width: 195px; }
