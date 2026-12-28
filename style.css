@@ -5,14 +5,14 @@
 
 /* CSS Variables for easy theming */
 :root {
-    --color-text: #1a1a1a;
-    --color-text-muted: #4a4a4a;
-    --color-accent: #0066cc;
+    --color-text: #1c2a3b;
+    --color-text-muted: #495969;
+    --color-accent: #115f9f;
     --color-accent-hover: #004499;
     --color-border: #e0e0e0;
     --color-bg: #ffffff;
     --color-bg-alt: #f8f9fa;
-    --color-page-bg: #f2f3f5;
+    --color-page-bg: #f3f5f8;
     --color-block-bg: #ffffff;
     --block-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     --block-radius: 8px;
@@ -39,10 +39,7 @@ body {
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-page-bg);
-    /* Optional: add a personalized background image; content blocks and header stay white on top:
-       background-image: url('assets/your-bg.jpg');
-       background-size: cover;
-       background-attachment: fixed; */
+
 }
 
 /* Typography */
@@ -52,7 +49,8 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-size: 2rem;
+    font-size: 2.25rem;
+    line-height: 1.2;
     margin: 0 0 0.25rem 0;
 }
 
@@ -94,7 +92,7 @@ a:hover {
 .header-container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: var(--spacing-unit) 1.5rem;
+    padding: 1.15rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -139,7 +137,7 @@ a:hover {
     background-color: var(--color-block-bg);
     border-radius: var(--block-radius);
     box-shadow: var(--block-shadow);
-    padding: 1.25rem 1.5rem;
+    padding: 1.6rem 1.9rem;
 }
 
 /* Profile Block: Photo left, content right */
@@ -150,28 +148,30 @@ a:hover {
 
 .profile-layout {
     display: flex;
-    gap: 2.5rem;
-    align-items: flex-start;
+    gap: 2.1rem;
+    align-items: center;
 }
 
 .profile-photo {
     flex-shrink: 0;
-    width: 220px;
+    width: 228px;
+    overflow: hidden;
+    border-radius: 5px;
 }
 
 .profile-photo img {
     width: 100%;
     height: auto;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    transform: scale(1.38);
+    transform-origin: 65% 43%;
     display: block;
     border-radius: 4px;
     background: var(--color-bg-alt);
 }
 
-.photo-caption {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    margin: 0.5rem 0 0 0;
-}
+
 
 .profile-content {
     flex: 1;
@@ -180,15 +180,11 @@ a:hover {
 
 .profile-title {
     color: var(--color-text-muted);
-    font-size: 1rem;
-    margin: 0 0 0.25rem 0;
+    font-size: 1.08rem;
+    margin: .3rem 0 .8rem;
 }
 
-.profile-degree {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    margin: 0 0 1rem 0;
-}
+
 
 .profile-intro p {
     max-width: 80ch;
@@ -220,186 +216,59 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* Section blocks – each is a separate framed card; tighter spacing between blocks */
-.section {
-    margin-bottom: 1rem;
+
+.header-nav a[aria-current] { color: var(--color-accent); font-weight: 600; }
+h1 span[lang] { font-size: .65em; font-weight: 400; margin-left: .28em; color: #41556b; white-space: nowrap; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: .25rem; }
+:target { scroll-margin-top: 6rem; }
+.section { margin-bottom: 1rem; }
+.section h2 { margin-top: 0; line-height: 1.35; }
+.section p:last-child, .section:last-child { margin-bottom: 0; }
+.section p { line-height: 1.52; }
+.entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; }
+.entry-row + .entry-row { margin-top: 1rem; }
+.entry-name { font-weight: 600; }
+.entry-date, .entry-detail { color: var(--color-text-muted); font-size: 1.02rem; }
+.entry-date { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry-detail { margin-top: .15rem; }
+.awards-list { list-style: none; padding: 0; margin: 0; }
+.awards-list li + li { margin-top: .55rem; }
+.placeholder { padding-block: 4rem; text-align: center; }
+.placeholder p { margin: 1rem 0 0; color: var(--color-text-muted); }
+.footer { max-width: var(--max-width); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: auto; padding: 0 1.5rem 2.25rem; color: var(--color-text-muted); font-size: .93rem; }
+.footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+    .profile-layout { gap: 1.5rem; }
+    .profile-photo { width: 195px; }
+    .profile-links { gap: .6rem 1rem; }
+    .block-frame { padding: 1.3rem; }
 }
-
-.section:last-child {
-    margin-bottom: 0;
+@media (max-width: 760px) {
+    .profile-layout { flex-direction: column; gap: 1.25rem; }
+    .profile-photo { width: 168px; }
+    .profile-content h1, .profile-title { text-align: center; }
+    .profile-links { justify-content: center; }
+    h1 { font-size: 1.9rem; }
+    body { font-size: 1.07rem; }
+    .main-content { padding: 1rem 1rem 2rem; }
+    .header-container { padding: 1rem; }
+    .entry-row { flex-direction: column; gap: .12rem; }
+    .entry-date { font-size: .94rem; }
+    .awards-list li + li { margin-top: .85rem; }
+    .footer { padding: 0 1rem 1.5rem; }
 }
-
-.section.block-frame h2:first-child {
-    margin-top: 0;
+@media (max-width: 520px) {
+    .header-container { padding: .85rem 1rem; }
+    .header-nav { gap: .88rem; }
+    .header-nav a { font-size: 1rem; }
+    .header-logo { font-size: 1.1rem; }
+    .main-content { padding: .85rem .75rem 1.5rem; }
+    .block-frame { padding: 1.18rem; }
+    .profile-links { gap: .45rem 1.4rem; }
+    .profile-link:first-child { width: 100%; justify-content: center; }
 }
-
-.section-content ul {
-    margin: 0.5rem 0 1rem 0;
-    padding-left: 1.5rem;
+@media (max-width: 365px) {
+    .header-container { flex-direction: column; gap: .2rem; padding: .5rem; }
+    .header-nav { gap: 1.4rem; }
 }
-
-.section-content li {
-    margin-bottom: 0.5rem;
-}
-
-/* News list */
-.news-list {
-    list-style: none;
-    padding-left: 0;
-}
-
-.news-list li {
-    margin-bottom: 0.75rem;
-}
-
-/* Reusable entry layout (Education, Experience) */
-.entry-item {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    margin-bottom: 0.5rem;
-}
-
-.entry-item:last-child {
-    margin-bottom: 0;
-}
-
-.entry-logo {
-    width: 1.25em;
-    height: 1.25em;
-    flex-shrink: 0;
-    margin-top: 0.15em;
-    object-fit: contain;
-}
-
-.entry-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.entry-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-}
-
-.entry-name {
-    font-weight: 500;
-}
-
-.entry-date {
-    flex-shrink: 0;
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    white-space: nowrap;
-}
-
-.entry-detail {
-    margin: 0.2rem 0 0 0;
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-}
-
-/* Awards list */
-.awards-list {
-    list-style: none;
-    padding-left: 0;
-}
-
-.awards-list li {
-    margin-bottom: 0.5rem;
-}
-
-/* Publications */
-.publications-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.publication-item {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.publication-item:last-child {
-    border-bottom: none;
-}
-
-.pub-authors {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    margin-bottom: 0.25rem;
-}
-
-.pub-authors strong {
-    font-weight: 700;
-    color: var(--color-text);
-}
-
-.pub-title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-}
-
-.pub-venue {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin-bottom: 0.5rem;
-}
-
-.pub-links {
-    font-size: 0.9rem;
-}
-
-.pub-links a {
-    margin-right: 1rem;
-}
-
-/* Footer */
-.footer {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
-    border-top: 1px solid var(--color-border);
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-}
-
-.name-row {
-    display: flex;
-    align-items: baseline;
-    gap: 20px;
-}
-
-.name-email {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .profile-layout {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .profile-photo {
-        width: 180px;
-    }
-
-    .profile-links {
-        gap: 0.75rem 1rem;
-    }
-
-    h1 {
-        font-size: 1.75rem;
-    }
-
-    .main-content {
-        padding: 1.5rem 1rem 2rem;
-    }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
