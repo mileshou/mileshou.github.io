@@ -226,8 +226,11 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent);
 .section p:last-child, .section:last-child { margin-bottom: 0; }
 .section p { line-height: 1.52; }
 .entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; }
-.entry-row + .entry-row { margin-top: 1rem; }
-.entry-name { font-weight: 600; }
+.school { display: grid; grid-template-columns: 1.25em minmax(0, 1fr); align-items: start; gap: .75rem; }
+.school-logo { width: 100%; height: 1.25em; object-fit: contain; margin-top: .15em; }
+.school .entry-row { gap: .9rem; }
+.school .entry-detail a { display: inline-block; max-width: 100%; }
+.entry-name { font-weight: 500; }
 .entry-date, .entry-detail { color: var(--color-text-muted); font-size: 1.02rem; }
 .entry-date { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .entry-detail { margin-top: .15rem; }
@@ -252,6 +255,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent);
     body { font-size: 1.07rem; }
     .main-content { padding: 1rem 1rem 2rem; }
     .header-container { padding: 1rem; }
+    .school .entry-row { gap: .12rem; }
     .entry-row { flex-direction: column; gap: .12rem; }
     .entry-date { font-size: .94rem; }
     .awards-list li + li { margin-top: .85rem; }
@@ -264,7 +268,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent);
     .header-logo { font-size: 1.1rem; }
     .main-content { padding: .85rem .75rem 1.5rem; }
     .block-frame { padding: 1.18rem; }
-    .profile-links { gap: .45rem 1.4rem; }
+    .profile-links { gap: .45rem 1rem; }
     .profile-link:first-child { width: 100%; justify-content: center; }
 }
 @media (max-width: 365px) {
