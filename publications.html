@@ -29,15 +29,39 @@
             padding-bottom: .45rem;
             border-bottom: 1px solid var(--color-border);
         }
-        .paper { padding-top: 1.2rem; }
+        .paper {
+            display: grid;
+            grid-template-columns: 32% minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(1.2rem, 2.5vw, 2rem);
+            padding-top: 1.3rem;
+        }
+        .paper-figure { display: block; cursor: zoom-in; }
+        .paper-figure img { display: block; width: 100%; height: auto; }
+        .paper:has(details[open]) { align-items: start; }
+        .paper-figure:focus-visible { outline-offset: .25rem; }
+        .figure-viewer {
+            width: min(94vw, 96rem);
+            max-width: 96vw;
+            max-height: 94vh;
+            border: none;
+            border-radius: .5rem;
+            padding: .8rem;
+            color: var(--color-text);
+            background: white;
+        }
+        .figure-viewer::backdrop { background: rgb(12 23 39 / 75%); }
+        .figure-viewer img { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
+        .figure-viewer form { text-align: right; margin: 0 0 .6rem; }
+        .figure-viewer button { font: 600 1rem var(--font-sans); color: var(--color-accent); background: none; border: 0; padding: .35rem .6rem; cursor: pointer; }
+        .figure-viewer button:hover { text-decoration: underline; }
+        html:has(.figure-viewer[open]) { overflow: hidden; }
         .paper + .paper { border-top: 1px solid var(--color-border); margin-top: 1.25rem; }
         .paper h3 { margin: 0 0 .35rem; font-size: 1.3rem; line-height: 1.34; text-wrap: pretty; }
         .paper h3 a { color: inherit; }
         .paper h3 a:hover { color: var(--color-accent); }
         .paper p { margin: .25rem 0; color: var(--color-text-muted); font-size: 1.055rem; line-height: 1.45; }
-        .authors strong { color: var(--color-text); }
-        .authors sup { line-height: 0; }
-        .paper .equal { font-size: .94rem; margin-top: 0; }
+        .byline strong { color: var(--color-text); font-weight: 600; }
         .venue em { color: var(--color-text); }
         .paper-actions { justify-content: flex-start; font-size: 1rem; margin-top: .55rem; }
         .paper-actions a, .paper-actions summary { font-weight: 500; }
@@ -51,6 +75,10 @@
         .citation button { cursor: pointer; color: var(--color-accent); font: inherit; border: 0; padding: .1rem; background: transparent; }
         .citation button:hover { text-decoration: underline; }
         .citation pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .35rem 0; font-size: .88rem; line-height: 1.5; }
+        @media (max-width: 710px) {
+            .paper { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+            .paper-figure { width: min(100%, 23rem); margin: auto; }
+        }
         @media (max-width: 600px) {
             .paper h3 { font-size: 1.17rem; }
             .paper-actions { gap: .4rem 1rem; }
@@ -79,16 +107,20 @@
     <section class="group" aria-labelledby="year-2027">
         <h2 id="year-2027">2027</h2>
         <article class="paper" id="wasserstein" aria-labelledby="wasserstein-title">
-            <h3 id="wasserstein-title"><a href="https://arxiv.org/abs/2612.35021">Decentralized Free-Support Wasserstein Barycenter</a></h3>
-            <p class="authors">Xinbao Qiao, <strong>Bokai Hou</strong>, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang</p>
-            <p class="venue"><em>International Conference on Learning Representations (ICLR 2027)</em> · Accepted</p>
-            <div class="paper-actions">
-                <a href="https://arxiv.org/abs/2612.35021">arXiv</a>
-                <a href="https://arxiv.org/pdf/2612.35021">PDF</a>
-                <details>
-                    <summary>BibTeX</summary>
-                    <div class="citation">
-                        <pre><code>@inproceedings{qiao2027decentralized,
+            <a class="paper-figure" href="assets/publications/wasserstein.png" aria-label="Enlarge figure for Decentralized Free-Support Wasserstein Barycenter">
+                <img src="assets/publications/wasserstein.png" width="1484" height="824" alt="Fixed grid and free-support methods for approximating a rabbit-shaped point distribution.">
+            </a>
+            <div class="paper-info">
+                <h3 id="wasserstein-title"><a href="https://arxiv.org/abs/2612.35021">Decentralized Free-Support Wasserstein Barycenter</a></h3>
+                <p class="byline"><strong>Second author</strong></p>
+                <p class="venue"><em>International Conference on Learning Representations (ICLR 2027)</em> · Accepted</p>
+                <div class="paper-actions">
+                    <a href="https://arxiv.org/abs/2612.35021">arXiv</a>
+                    <a href="https://arxiv.org/pdf/2612.35021">PDF</a>
+                    <details>
+                        <summary>BibTeX</summary>
+                        <div class="citation">
+                            <pre><code>@inproceedings{qiao2027decentralized,
   author    = {Qiao, Xinbao and Hou, Bokai and Mai, Peihua and Li, Wenqian and Yan, Wenjing and Zhang, Ying-Jun Angela},
   title     = {Decentralized Free-Support {Wasserstein} Barycenter},
   booktitle = {The Fifteenth International Conference on Learning Representations},
@@ -96,46 +128,55 @@
   note      = {To appear},
   url       = {https://arxiv.org/abs/2612.35021}
 }</code></pre>
-                    </div>
-                </details>
+                        </div>
+                    </details>
+                </div>
             </div>
         </article>
     </section>
     <section class="group" aria-labelledby="year-2026">
         <h2 id="year-2026">2026</h2>
         <article class="paper" id="rotnet" aria-labelledby="rotnet-title">
-            <h3 id="rotnet-title"><a href="https://ieeexplore.ieee.org/document/11797365/">Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection</a></h3>
-            <p class="authors"><strong>Bokai Hou</strong>, Bin Yang, Yufeng Feng, Hao Xu, Yingjun Zhou, Luhua Zhang, and Yu Zhu</p>
-            <p class="venue"><em>IEEE/CIC International Conference on Communications in China Workshops (ICCC Workshops)</em>, 2026</p>
-            <div class="paper-actions">
-                <a href="https://ieeexplore.ieee.org/document/11797365/">IEEE Xplore</a>
-                <details>
-                    <summary>BibTeX</summary>
-                    <div class="citation">
-                        <pre><code>@inproceedings{hou2026rotation,
+            <a class="paper-figure" href="assets/publications/rotnet.png" aria-label="Enlarge figure for Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection">
+                <img src="assets/publications/rotnet.png" width="1699" height="773" alt="RotNet architecture with coordinate encoding, residual blocks, self-attention and two output heads.">
+            </a>
+            <div class="paper-info">
+                <h3 id="rotnet-title"><a href="https://ieeexplore.ieee.org/document/11797365/">Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection</a></h3>
+                <p class="byline"><strong>First author</strong></p>
+                <p class="venue"><em>IEEE/CIC International Conference on Communications in China Workshops (ICCC Workshops)</em>, 2026</p>
+                <div class="paper-actions">
+                    <a href="https://ieeexplore.ieee.org/document/11797365/">IEEE Xplore</a>
+                    <details>
+                        <summary>BibTeX</summary>
+                        <div class="citation">
+                            <pre><code>@inproceedings{hou2026rotation,
   author    = {Hou, Bokai and Yang, Bin and Feng, Yufeng and Xu, Hao and Zhou, Yingjun and Zhang, Luhua and Zhu, Yu},
   title     = {Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection},
   booktitle = {2026 IEEE/CIC International Conference on Communications in China Workshops (ICCC Workshops)},
   year      = {2026},
   url       = {https://ieeexplore.ieee.org/document/11797365/}
 }</code></pre>
-                    </div>
-                </details>
+                        </div>
+                    </details>
+                </div>
             </div>
         </article>
 
         <article class="paper" id="directdemodnet" aria-labelledby="directdemodnet-title">
-            <h3 id="directdemodnet-title"><a href="https://doi.org/10.3390/photonics13070678">DirectDemodNet: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication</a></h3>
-            <p class="authors">Shengyao Yan<sup>†</sup>, <strong>Bokai Hou</strong><sup>†</sup>, Zhe Feng, Zhiwu Chen, Zengyi Xu, Zijian Zhou, Suning Guan, and Nan Chi</p>
-            <p class="venue"><em>Photonics</em>, 13(7), 678, 2026</p>
-            <p class="equal">† Equal contribution</p>
-            <div class="paper-actions">
-                <a href="https://doi.org/10.3390/photonics13070678">Paper</a>
-                <a href="https://www.mdpi.com/2304-6732/13/7/678/pdf">PDF</a>
-                <details>
-                    <summary>BibTeX</summary>
-                    <div class="citation">
-                        <pre><code>@article{yan2026directdemodnet,
+            <a class="paper-figure" href="assets/publications/directdemodnet.jpg" aria-label="Enlarge figure for DirectDemodNet: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication">
+                <img src="assets/publications/directdemodnet.jpg" width="1585" height="578" alt="Underwater optical communication testbed with a 1.2 m water tank and polarization-diverse receiver.">
+            </a>
+            <div class="paper-info">
+                <h3 id="directdemodnet-title"><a href="https://doi.org/10.3390/photonics13070678">DirectDemodNet: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication</a></h3>
+                <p class="byline"><strong>Co-first author</strong></p>
+                <p class="venue"><em>Photonics</em>, 13(7), 678, 2026</p>
+                <div class="paper-actions">
+                    <a href="https://doi.org/10.3390/photonics13070678">Paper</a>
+                    <a href="https://www.mdpi.com/2304-6732/13/7/678/pdf">PDF</a>
+                    <details>
+                        <summary>BibTeX</summary>
+                        <div class="citation">
+                            <pre><code>@article{yan2026directdemodnet,
   author  = {Yan, Shengyao and Hou, Bokai and Feng, Zhe and Chen, Zhiwu and Xu, Zengyi and Zhou, Zijian and Guan, Suning and Chi, Nan},
   title   = {{DirectDemodNet}: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication},
   journal = {Photonics},
@@ -145,8 +186,9 @@
   year    = {2026},
   doi     = {10.3390/photonics13070678}
 }</code></pre>
-                    </div>
-                </details>
+                        </div>
+                    </details>
+                </div>
             </div>
         </article>
     </section>
@@ -155,7 +197,28 @@
 <footer class="footer">
     <span>© 2026 Bokai Hou</span>
 </footer>
+<dialog class="figure-viewer" aria-label="Enlarged paper figure">
+    <form method="dialog"><button type="submit" autofocus>Close ×</button></form>
+    <img alt="">
+</dialog>
 <script>
+    const viewer = document.querySelector(".figure-viewer");
+    if (typeof viewer.showModal === "function") {
+        const preview = viewer.querySelector("img");
+        document.querySelectorAll(".paper-figure").forEach(link => {
+            link.addEventListener("click", event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                preview.src = link.href;
+                preview.alt = link.querySelector("img").alt;
+                viewer.showModal();
+            });
+        });
+        viewer.addEventListener("click", event => {
+            if (event.target === viewer || event.target === preview) viewer.close();
+        });
+    }
+
     document.querySelectorAll(".citation").forEach(box => {
         const code = box.querySelector("code");
         const bar = document.createElement("div");
