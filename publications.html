@@ -4,12 +4,60 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Publications | Bokai Hou</title>
-    <meta name="description" content="Publications | Bokai Hou. Under Construction.">
+    <meta name="description" content="Publications and preprints by Bokai Hou on wireless communications, optical communications, and decentralized learning.">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css?v=72ad253389">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        .pub-heading, .paper-actions, .citation-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .65rem 1.2rem;
+        }
+        .pub-heading h1 { margin: 0; }
+        .scholar { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.05rem; }
+        .group { margin-top: 1.65rem; }
+        .group h2 {
+            color: var(--color-text-muted);
+            font: 600 1.32rem/1.35 var(--font-serif);
+            letter-spacing: .01em;
+            margin: 0;
+            padding-bottom: .45rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .paper { padding-top: 1.2rem; }
+        .paper + .paper { border-top: 1px solid var(--color-border); margin-top: 1.25rem; }
+        .paper h3 { margin: 0 0 .35rem; font-size: 1.3rem; line-height: 1.34; text-wrap: pretty; }
+        .paper h3 a { color: inherit; }
+        .paper h3 a:hover { color: var(--color-accent); }
+        .paper p { margin: .25rem 0; color: var(--color-text-muted); font-size: 1.055rem; line-height: 1.45; }
+        .authors strong { color: var(--color-text); }
+        .authors sup { line-height: 0; }
+        .paper .equal { font-size: .94rem; margin-top: 0; }
+        .venue em { color: var(--color-text); }
+        .paper-actions { justify-content: flex-start; font-size: 1rem; margin-top: .55rem; }
+        .paper-actions a, .paper-actions summary { font-weight: 500; }
+        .paper-actions details { flex: 1 1 8rem; min-width: 0; }
+        summary { color: var(--color-accent); cursor: pointer; width: max-content; }
+        summary::marker { font-size: .78em; }
+        summary:hover { text-decoration: underline; }
+        .paper-actions { align-items: baseline; }
+        .citation { margin: .7rem 0 .3rem; padding: .85rem 1rem; border-radius: 5px; background: var(--color-bg-alt); border: 1px solid var(--color-border); }
+        .citation-bar { justify-content: flex-end; }
+        .citation button { cursor: pointer; color: var(--color-accent); font: inherit; border: 0; padding: .1rem; background: transparent; }
+        .citation button:hover { text-decoration: underline; }
+        .citation pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .35rem 0; font-size: .88rem; line-height: 1.5; }
+        @media (max-width: 600px) {
+            .paper h3 { font-size: 1.17rem; }
+            .paper-actions { gap: .4rem 1rem; }
+            .paper-actions details[open] { flex-basis: 100%; }
+            .group { margin-top: 1.25rem; }
+        }
+    </style>
 </head>
 <body>
 <header class="header">
@@ -23,13 +71,116 @@
     </div>
 </header>
 <main class="main-content">
-<section class="section block-frame placeholder">
-    <h1>Publications</h1>
-    <p><strong>Under Construction</strong></p>
+<section class="section block-frame" aria-labelledby="publications">
+    <div class="pub-heading">
+        <h1 id="publications">Publications</h1>
+        <a class="scholar" href="https://scholar.google.com/citations?user=pcrHi5sAAAAJ&amp;hl=en"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>Google Scholar</a>
+    </div>
+    <section class="group" aria-labelledby="year-2026">
+        <h2 id="year-2026">2026</h2>
+        <article class="paper" id="wasserstein" aria-labelledby="wasserstein-title">
+            <h3 id="wasserstein-title"><a href="https://arxiv.org/abs/2612.35021">Decentralized Free-Support Wasserstein Barycenter</a></h3>
+            <p class="authors">Xinbao Qiao, <strong>Bokai Hou</strong>, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang</p>
+            <p class="venue"><em>arXiv preprint</em> 2612.35021, 2026</p>
+            <div class="paper-actions">
+                <a href="https://arxiv.org/abs/2612.35021">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.35021">PDF</a>
+                <details>
+                    <summary>BibTeX</summary>
+                    <div class="citation">
+                        <pre><code>@misc{qiao2026decentralized,
+  author        = {Qiao, Xinbao and Hou, Bokai and Mai, Peihua and Li, Wenqian and Yan, Wenjing and Zhang, Ying-Jun Angela},
+  title         = {Decentralized Free-Support {Wasserstein} Barycenter},
+  year          = {2026},
+  eprint        = {2612.35021},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.35021}
+}</code></pre>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <article class="paper" id="rotnet" aria-labelledby="rotnet-title">
+            <h3 id="rotnet-title">Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection</h3>
+            <p class="authors"><strong>Bokai Hou</strong>, Bin Yang, Yufeng Feng, Hao Xu, Yingjun Zhou, Luhua Zhang, and Yu Zhu</p>
+            <p class="venue"><em>IEEE/CIC International Conference on Communications in China Workshops (ICCC Workshops)</em>, 2026</p>
+            <div class="paper-actions">
+                <a href="mailto:bkhou23@m.fudan.edu.cn?subject=Paper%20request%20%E2%80%94%20Rotation-Aware%20Radio%20Map%20%28ICCC%202026%29">Request PDF</a>
+                <details>
+                    <summary>BibTeX</summary>
+                    <div class="citation">
+                        <pre><code>@inproceedings{hou2026rotation,
+  author    = {Hou, Bokai and Yang, Bin and Feng, Yufeng and Xu, Hao and Zhou, Yingjun and Zhang, Luhua and Zhu, Yu},
+  title     = {Rotation-Aware Radio Map for Joint Beamforming and Array Orientation Selection},
+  booktitle = {2026 IEEE/CIC International Conference on Communications in China Workshops (ICCC Workshops)},
+  year      = {2026}
+}</code></pre>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <article class="paper" id="directdemodnet" aria-labelledby="directdemodnet-title">
+            <h3 id="directdemodnet-title"><a href="https://doi.org/10.3390/photonics13070678">DirectDemodNet: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication</a></h3>
+            <p class="authors">Shengyao Yan<sup>†</sup>, <strong>Bokai Hou</strong><sup>†</sup>, Zhe Feng, Zhiwu Chen, Zengyi Xu, Zijian Zhou, Suning Guan, and Nan Chi</p>
+            <p class="venue"><em>Photonics</em>, 13(7), 678, 2026</p>
+            <p class="equal">† Equal contribution</p>
+            <div class="paper-actions">
+                <a href="https://doi.org/10.3390/photonics13070678">Paper</a>
+                <a href="https://www.mdpi.com/2304-6732/13/7/678/pdf">PDF</a>
+                <details>
+                    <summary>BibTeX</summary>
+                    <div class="citation">
+                        <pre><code>@article{yan2026directdemodnet,
+  author  = {Yan, Shengyao and Hou, Bokai and Feng, Zhe and Chen, Zhiwu and Xu, Zengyi and Zhou, Zijian and Guan, Suning and Chi, Nan},
+  title   = {{DirectDemodNet}: An End-to-End Neural Demodulator for Polarization-Diverse Underwater Visible Light Communication},
+  journal = {Photonics},
+  volume  = {13},
+  number  = {7},
+  pages   = {678},
+  year    = {2026},
+  doi     = {10.3390/photonics13070678}
+}</code></pre>
+                    </div>
+                </details>
+            </div>
+        </article>
+    </section>
 </section>
 </main>
 <footer class="footer">
     <span>© 2026 Bokai Hou</span>
 </footer>
+<script>
+    document.querySelectorAll(".citation").forEach(box => {
+        const code = box.querySelector("code");
+        const bar = document.createElement("div");
+        const copy = document.createElement("button");
+        bar.className = "citation-bar";
+        copy.type = "button";
+        copy.textContent = "Copy BibTeX";
+        copy.setAttribute("aria-live", "polite");
+        bar.append(copy);
+        box.prepend(bar);
+        let timer;
+        copy.addEventListener("click", async () => {
+            clearTimeout(timer);
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                copy.textContent = "Copied";
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                copy.textContent = "Selected for manual copying";
+            }
+            timer = setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 2600);
+        });
+    });
+</script>
 </body>
 </html>
